@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filandia lector</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-page-container {
+            display: flex;
+            gap: 30px;
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            text-align: center;
+        }
+        .form-container h2 { color: #000000; margin-bottom: 20px; }
+        .form-container input {
+            width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 10px;
+        }
+        .register-btn, .login-btn {
+            width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; transition: background-color 0.3s;
+        }
+        .register-btn:hover, .login-btn:hover { background-color: #0030b3; }
+        .mensaje { margin-top: 15px; font-weight: bold; }
+
+        /* Estilos para el botón de administrador y el modal */
+        #adminBtn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background-color: #383e56;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-btn:hover, .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        #userList {
+            list-style: none;
+            padding: 0;
+        }
+        #userList li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body class="login-body">
+    <button id="adminBtn">🧏‍♂️ </button>
+
+    <div class="login-page-container">
+        <div class="form-container">
+            <h2>Registro de Jugador</h2>
+            <form id="registroForm">
+                <input type="text" id="reg-nombre" placeholder="Nombre de Usuario" required>
+                <input type="text" id="reg-colegio" placeholder="Colegio" required>
+                <input type="password" id="reg-contrasena" placeholder="Contraseña (mín. 4 caracteres)" required minlength="4">
+                <button type="submit" class="register-btn">Registrarte</button>
+                <p id="registro-mensaje" class="mensaje"></p>
+            </form>
+        </div>
+
+        <div class="form-container">
+            <h2>Inicio de Sesión</h2>
+            <form id="loginForm">
+                <input type="text" id="log-nombre" placeholder="Nombre de Usuario" required>
+                <input type="password" id="log-contrasena" placeholder="Contraseña" required>
+                <button type="submit" class="login-btn">Entrar al Juego</button>
+                <p id="login-mensaje" class="mensaje"></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Administración de Usuarios</h2>
+            <ul id="userList">
+                </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registroForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('reg-nombre').value;
+            const colegio = document.getElementById('reg-colegio').value;
+            const contrasena = document.getElementById('reg-contrasena').value;
+            const mensaje = document.getElementById('registro-mensaje');
+
+            let jugadores = JSON.parse(localStorage.getItem('jugadores')) || [];
+
+            if (jugadores.some(j => j.nombre === nombre)) {
+                mensaje.textContent = '❌ ya estas en la arena,inicia sesion.';
+                mensaje.style.color = 'var(--color-danger)';
+                return;
+            }
+
+            jugadores.push({ nombre, colegio, contrasena, puntuacion: 0 }); 
+            localStorage.setItem('jugadores', JSON.stringify(jugadores));
+
+            mensaje.textContent = '✅ Registro exitoso. ¡Inicia sesión para la batalla!';
+            mensaje.style.color = 'var(--color-success)';
+            document.getElementById('registroForm').reset();
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('log-nombre').value;
+            const contrasena = document.getElementById('log-contrasena').value;
+            const mensaje = document.getElementById('login-mensaje');
+
+            let jugadores = JSON.parse(localStorage.getItem('jugadores')) || [];
+            const jugador = jugadores.find(j => j.nombre === nombre && j.contrasena === contrasena);
+
+            if (jugador) {
+                localStorage.setItem('jugadorActual', nombre);
+                mensaje.textContent = '✅ Acceso exitoso. llevandote a la arena...';
+                mensaje.style.color = 'var(--color-success)';
+                window.location.href = 'elixir_royale.html'; 
+            } else {
+                mensaje.textContent = '❌ Tu nombre o contraseña son incorrectos.';
+                mensaje.style.color = 'var(--color-danger)';
+            }
+        });
+        
+        
+        const adminBtn = document.getElementById('adminBtn');
+        const adminModal = document.getElementById('adminModal');
+        const closeModalBtn = document.querySelector('#adminModal .close-btn');
+        const userList = document.getElementById('userList');
+        
+        
+        function eliminarUsuario(nombreUsuario) {
+            if (confirm(`¿eliminar a ${nombreUsuario}?`)) {
+                let jugadores = JSON.parse(localStorage.getItem('jugadores')) || [];
+                const nuevaLista = jugadores.filter(j => j.nombre !== nombreUsuario);
+                localStorage.setItem('jugadores', JSON.stringify(nuevaLista));
+                
+                
+                mostrarPanelAdmin(); 
+            }
+        }
+        
+        
+        function mostrarPanelAdmin() {
+            userList.innerHTML = '';
+            let jugadores = JSON.parse(localStorage.getItem('jugadores')) || [];
+            
+            if (jugadores.length === 0) {
+                userList.innerHTML = '<li>No hay usuarios .</li>';
+            } else {
+                jugadores.forEach(jugador => {
+                    const li = document.createElement('li');
+                    li.textContent = `${jugador.nombre} (Colegio: ${jugador.colegio})`;
+                    
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.textContent = 'Eliminar';
+                    deleteBtn.className = 'delete-btn';
+                    deleteBtn.addEventListener('click', () => eliminarUsuario(jugador.nombre));
+                    
+                    li.appendChild(deleteBtn);
+                    userList.appendChild(li);
+                });
+            }
+            
+            adminModal.style.display = 'block';
+        }
+        
+        
+        adminBtn.addEventListener('click', mostrarPanelAdmin);
+        closeModalBtn.addEventListener('click', () => {
+            adminModal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', (event) => {
+            if (event.target == adminModal) {
+                adminModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+
+:root {
+    --color-elixir: #17a2b8; 
+    --color-success: #28a745; 
+    --color-danger: #dc3545; 
+    --color-text: #4a4a4a;
+    --color-principal-blue: #007bff; 
+}
+
+
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+
+.main-layout-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    width: 90%;
+    max-width: 1200px;
+}
+
+
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 2; 
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+}
+
+.ranking-container {
+    flex: 1; 
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    text-align: center;
+}
+
+.ranking-container h3 {
+    color: var(--color-text);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+
+#ranking-list {
+    list-style: none;
+    padding: 0;
+}
+
+.leaderboard-player {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #f0f2f5;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.leaderboard-player .position {
+    width: 25px;
+    font-size: 1.2rem;
+    color: var(--color-principal-blue);
+}
+
+.leaderboard-player .avatar {
+    margin: 0 10px;
+    font-size: 1.5rem;
+}
+
+.leaderboard-player .name {
+    flex-grow: 1;
+    text-align: left;
+    color: #333;
+}
+
+.leaderboard-player .score {
+    color: var(--color-success);
+}
+
+
+
+.quiz-section {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: #f9f9f9;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.options button {
+    display: block;
+    width: 90%;
+    margin: 12px auto;
+    padding: 18px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background-color: #6c757d;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.options button:hover:not(:disabled) {
+    background-color: #5a6268;
+    transform: translateY(-3px);
+}
+
+.options button:disabled {
+    cursor: default;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+.options button.correct {
+    background-color: var(--color-success) !important;
+}
+
+.options button.wrong {
+    background-color: var(--color-danger) !important;
+}
+
+.elixir-message {
+    font-weight: bold;
+    margin-top: 15px;
+    font-size: 1.3rem;
+    color: var(--color-elixir);
+}
+
+
+
+.battle-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    width: 100%;
+    min-height: 250px;
+    padding: 20px 0;
+}
+
+.player-area, .enemy-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.player-tower {
+    width: 120px;
+    height: 180px;
+    background: linear-gradient(to bottom, #ffeb3b, #ffc107);
+    border: 3px solid #ff9800;
+    border-radius: 15px 15px 5px 5px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.enemy-tower {
+    width: 120px;
+    height: 180px;
+    background: linear-gradient(to bottom, var(--color-danger), #b4202d);
+    border: 3px solid #c82333;
+    border-radius: 15px 15px 5px 5px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.vs {
+    font-size: 3rem;
+    font-weight: bolder;
+    color: var(--color-text);
+    margin: 0 25px;
+}
+
+
+.enemy-hp-container {
+    width: 90%;
+    height: 15px;
+    background-color: #ccc;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: -5px; 
+    border: 1px solid #aaa;
+}
+
+.enemy-hp-fill {
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-danger);
+    transition: width 0.5s ease-in-out;
+}
+
+
+.elixir-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.elixir-bar-container {
+    width: 150px;
+    height: 25px;
+    background-color: #ddd;
+    border: 1px solid #aaa;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.elixir-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--color-elixir);
+    transition: width 0.5s ease-in-out;
+}
+
+#deploy-troop {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    background-color: var(--color-success);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s, transform 0.2s;
+    margin-top: 20px;
+}
+
+#deploy-troop:hover:not(:disabled) {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+#deploy-troop:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
